@@ -16,12 +16,20 @@ class BackupLocator:
     @staticmethod
     def _extract_date(path: Path) -> Optional[datetime]:
         """Extract a datetime from filename using regex (ISO format)."""
-        match = re.search(r"(\d{4}-\d{2}-\d{2}T\d{2}_\d{2}_\d{2})", path.name)
+        match = re.search(r"(\d{4}-\d{2}-\d{2}T\d{1,2}_\d{1,2}_\d{1,2})", path.name)
 
         if not match:
             return None
 
-        return datetime.strptime(match.group(1), "%Y-%m-%dT%H_%M_%S")
+        raw = match.group(1)
+        date_part, time_part = raw.split('T')
+        h, m, s = time_part.split('_')
+        h = h.zfill(2)
+        m = m.zfill(2)
+        s = s.zfill(2)
+        normalized = f"{date_part}T{h}_{m}_{s}"
+
+        return datetime.strptime(normalized, "%Y-%m-%dT%H_%M_%S")
 
     def find_by_date(self, target_date: datetime, max_days_back: int = 7) -> tuple[Path, list] | tuple[None, None]:
         """Find a backup on or before target_date (searching up to max_days_back days).
