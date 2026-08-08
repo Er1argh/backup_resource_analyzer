@@ -10,7 +10,10 @@ from reports import ReportWriter
 from mail import MailSender
 import config
 
-cfg = config.load_config("config.json")
+script_dir = Path(__file__).parent
+config_path = script_dir / "config.json"
+cfg = config.load_config(str(config_path))
+
 logging.basicConfig(level=cfg.logging_level, format="%(levelname)s: %(message)s")
 
 
