@@ -3,6 +3,7 @@ import logging
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from filter import requires_manual_review
 from locator import BackupLocator
 from comparator import ResourceComparator
 from reports import ReportWriter
@@ -49,20 +50,21 @@ def main():
     logging.info("New backup: %s (%d resources)", new_file.name, len(new_resources))
 
     # Compute differences
-    differ = ResourceComparator()
-    added = differ.diff(new_resources, old_resources)
-
+    added = ResourceComparator.diff(new_resources, old_resources)
     logging.info("New resources: %d", len(added))
+
+    manual_resources = [r for r in added if requires_manual_review(r.url)]
+    logging.info("Resources needing manual review: %d", len(manual_resources))
 
     # Prepare outputs
     out_dir = Path(cfg.output_directory) / f"reports_{curr_date.strftime('%Y-%m')}"
     writer = ReportWriter(out_dir, prefix="resources")
     attachments = []
 
-    if added:
-        csv_path = writer.generate_csv(added, delimiter=",")
+    if manual_resources:
+        csv_path = writer.generate_csv(manual_resources, delimiter=",")
         attachments.append(csv_path)
-        txt_path = writer.generate_manual_review_txt(added)
+        txt_path = writer.generate_manual_review_txt(manual_resources)
 
         if txt_path:
             attachments.append(txt_path)

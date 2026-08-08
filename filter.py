@@ -20,7 +20,9 @@ def requires_manual_review(url: str) -> bool:
     if scheme != "http":
         return False
 
-    if u.path and u.path != "/":
+    path = u.path.strip()
+
+    if path and path != "/":
         return True
 
     if u.query or u.fragment:
