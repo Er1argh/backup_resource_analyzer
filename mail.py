@@ -13,6 +13,9 @@ class MailSender:
     def __init__(self, sendmail_path: str = "/usr/sbin/sendmail"):
         self.sendmail_path = sendmail_path
 
+        if not Path(sendmail_path).exists():
+            raise FileNotFoundError(f"sendmail not found at {sendmail_path}")
+
     def send_email(self, sender: str, to_list: list[str], cc_list: list[str], subject: str, body: str,
                    attachments: list[Path] = None):
         """Send the email. Raises an exception if sendmail fails."""

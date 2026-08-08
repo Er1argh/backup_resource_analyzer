@@ -10,6 +10,7 @@ class Config:
         backup_directory (Path): Directory where backup XML files are stored.
         output_directory (Path): Directory where reports will be saved.
         search_days_back (int): Number of days to look back if exact target day is missing.
+        sendmail_path (Path): Path to the sendmail executable.
         email (Dict[str, Any]): Email settings containing 'from', 'to', and optionally 'cc'.
         logging_level (str): Logging verbosity level (e.g., 'INFO', 'DEBUG').
     """
@@ -24,6 +25,7 @@ class Config:
         self.backup_directory = Path(data.get("backup_directory", "/srv/backups"))
         self.output_directory = Path(data.get("output_directory", "/srv/reports"))
         self.search_days_back = int(data.get("search_days_back", 7))
+        self.sendmail_path = data.get("sendmail_path", "/usr/sbin/sendmail")
         self.email = data.get("email", {})
         self.logging_level = data.get("logging", {}).get("level", "INFO")
 

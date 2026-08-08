@@ -44,6 +44,7 @@ Create a json file with the following structure:
   "backup_directory": "/srv/backups",
   "output_directory": "/srv/reports",
   "search_days_back": 7,
+  "sendmail_path": "/usr/sbin/sendmail",
   "email": {
     "from": "system@example.com",
     "to": [

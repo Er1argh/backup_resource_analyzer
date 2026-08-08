@@ -86,7 +86,8 @@ def main():
                 f" - Current : {new_file.name}\n\n"
                 "No new resources were found this month.")
 
-    MailSender().send_email(sender, to_list, cc_list, subject, body, attachments)
+    mailer = MailSender(sendmail_path=cfg.sendmail_path)
+    mailer.send_email(sender, to_list, cc_list, subject, body, attachments)
 
     logging.info("Email sent successfully.")
 
