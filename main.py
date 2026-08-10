@@ -56,7 +56,7 @@ def main():
     added = ResourceComparator.diff(new_resources, old_resources)
     logging.info("New resources: %d", len(added))
 
-    manual_resources = [r for r in added if requires_manual_review(r.url)]
+    manual_resources = [r for r in added if requires_manual_review(url=r.url, dns=r.dns)]
     logging.info("Resources needing manual review: %d", len(manual_resources))
 
     # Prepare outputs

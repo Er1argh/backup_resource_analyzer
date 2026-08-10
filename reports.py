@@ -33,7 +33,7 @@ class ReportWriter:
         return csv_path
 
     def generate_manual_review_txt(self, resources: list) -> Optional[Path]:
-        urls = [r.url for r in resources if requires_manual_review(r.url)]
+        urls = [r.url for r in resources if requires_manual_review(url=r.url, dns=r.dns)]
 
         if not urls:
             return None
